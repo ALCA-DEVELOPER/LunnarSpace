@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-espresso: #110c09;
+  --color-espresso-soft: #1b130e;
+  --color-roast: #4f2e1e;
+  --color-mocha: #643c28;
+  --color-caramel: #c89362;
+  --color-cream: #f2ece4;
+  --color-paper: #eae8e5;
+  --color-paper-deep: #dcd8d2;
+  --color-ink: #2c180f;
+  --color-crimson: #c42429;
+}
+
+@layer base {
+  html {
+    background-color: #110c09;
+    color: #f2ece4;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Subtle film grain texture for moody coffeehouse depth */
+.grain-overlay {
+  background-image: radial-gradient(rgba(242, 236, 228, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #110c09;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d261a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c89362;
+}
