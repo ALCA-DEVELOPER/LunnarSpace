@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Lenis from "lenis";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import ClickSpark from "@/components/ClickSpark";
 import ScrollVelocity from "@/components/ScrollVelocity";
+import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
@@ -11,6 +12,7 @@ import { HighlightsSection } from "@/components/HighlightsSection";
 import { VisitSection } from "@/components/VisitSection";
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(false);
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -18,7 +20,13 @@ export default function App() {
     restDelta: 0.001,
   });
 
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
+
   useEffect(() => {
+    if (!introDone) return undefined;
+
     const prefersReducedMotion = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -41,10 +49,12 @@ export default function App() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [introDone]);
 
   return (
     <MotionConfig reducedMotion="user">
+      <Preloader onComplete={handleIntroComplete} />
+
       <ClickSpark
         sparkColor="#c89362"
         sparkSize={11}
@@ -52,7 +62,12 @@ export default function App() {
         sparkCount={7}
         duration={420}
       >
-        <div className="min-h-screen bg-espresso text-cream relative">
+        <motion.div
+          initial={{ scale: 1.015 }}
+          animate={{ scale: introDone ? 1 : 1.015 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="min-h-screen bg-espresso text-cream relative origin-top"
+        >
           {/* Thin caramel reading progress indicator */}
           <motion.div
             aria-hidden="true"
@@ -82,7 +97,7 @@ export default function App() {
           </main>
 
           <VisitSection />
-        </div>
+        </motion.div>
       </ClickSpark>
     </MotionConfig>
   );
